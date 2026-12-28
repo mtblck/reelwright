@@ -1,6 +1,6 @@
 # Third-party notices
 
-Everything in this repo is mtblck's own, except the website's fonts (below). The code is covered by `LICENSE` (MIT), except `brand/` (the Reelwright name and logos: see `brand/LICENSE` and `brand/TRADEMARKS.md`). MIT also covers the sound effects in `skills/reelwright/assets/sfx/` (synthesised by `scripts/make-sfx.sh`) and the music beds `scripts/music.mjs` writes. Both are also dedicated to the public domain (CC0), so videos made with them need no credit.
+Everything in this repo is mtblck's own, except the website's browser reset and fonts (below). The code is covered by `LICENSE` (MIT), except `brand/` (the Reelwright name and logos: see `brand/LICENSE` and `brand/TRADEMARKS.md`). MIT also covers the sound effects in `skills/reelwright/assets/sfx/` (synthesised by `scripts/make-sfx.sh`) and the music beds `scripts/music.mjs` writes. Both are also dedicated to the public domain (CC0), so videos made with them need no credit.
 
 Downloaded at setup, not included here:
 
@@ -16,6 +16,11 @@ Downloaded at setup, not included here:
 `examples/inlay/brand/` is a copy of Inlay's brand files from mtblck/inlaytrace (MIT). `examples/inlay/media/app-phone.mp4` is a capture of the Inlay app.
 
 Ideas, not code, came from aakashmehra/superbrag (reveals timed to the spoken word, a stills sheet before the full render, loudness to -14 LUFS). Nothing was copied from it; it has no licence.
+
+## The website's browser reset
+
+`site/src/reset.css` is Preflight from Tailwind CSS 4.3.5 (MIT, © Tailwind Labs, Inc.). Its full license is in
+`site/public/reset-LICENSE.txt`.
 
 ## The website's fonts
 

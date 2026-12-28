@@ -1,7 +1,7 @@
 /* Reelwright's base layer: page type, the header, the hero actions, the
    install tabs, sections and the footer. The bk- names are left from the old
    one-page Logowright site Reelwright was built on; only the rules Reelwright
-   uses are kept. Type and palette come from index.css. */
+   uses are kept. Type and palette come from page.css. */
 
 body {
   font-size: 1.0625rem;

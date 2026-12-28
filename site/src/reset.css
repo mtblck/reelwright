@@ -1,5 +1,5 @@
 /*! The browser reset (Preflight) from tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
-@layer base, components, controls;
+@layer base, controls;
 @layer base {
   *, ::after, ::before, ::backdrop, ::file-selector-button {
     box-sizing: border-box;

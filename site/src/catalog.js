@@ -1,8 +1,8 @@
 /**
  * Everything Reelwright can put in a video, one entry each: the catalog's
  * cards and item pages are made from this list, and so are their routes
- * (routes.js), so it stays plain data that Node can import too (vite.config.js,
- * scripts/pages.js, the list of pages).
+ * (routes.js), so it stays plain data that Node can import too (scripts/pages.js,
+ * site.config.js).
  *
  * The words come from the plugin's own docs, skills/reelwright/references/story.md
  * and SKILL.md in mtblck/reelwright: when the plugin changes, change them here.

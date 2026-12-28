@@ -158,6 +158,7 @@ skills/reelwright/
   examples/inlay/  a finished story to copy
 brand/             Reelwright's own brand kit (logos, colours, type, guidelines)
 .github/readme/    the images on this page
+site/              the website, mattblack.space/skills/reelwright
 ```
 
 ## Changelog

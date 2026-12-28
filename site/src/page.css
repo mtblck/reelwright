@@ -1,8 +1,4 @@
-/* The Reelwright page (mattblack.space/skills/reelwright/). It shares the
-   Logowright page's layout (imported first, in main.jsx) so the skill pages read
-   as one site, but unlike Logowright and Crawlspace it wears the product's own brand:
-   Reelwright is a real plugin with a locked kit (mtblck/reelwright brand/), so
-   the portfolio's palette and type are swapped for its own.
+/* Reelwright's own palette and type, from its locked kit (brand/).
 
    Colors: Emulsion #0F4C4A, Tungsten #D9661F, Leader #F6F2EA, Darkroom
    #0B1A19, Wash #D3E5E1. Type: Familjen Grotesk 700 for display, Inter for text.
@@ -30,8 +26,6 @@
 :root:root[data-theme='dark'] {
   --c-paper: #0b1a19;
   --c-paper-sunk: #112322;
-  --c-rail: #0b1a19;
-  --c-paper-wide: #112322;
   --c-ink: #f6f2ea;
   --c-ink-muted: #c6d6d3;
   --c-ink-faint: #96b3af;
@@ -48,8 +42,6 @@
 :root:root[data-theme='light'] {
   --c-paper: #f6f2ea;
   --c-paper-sunk: #ece7dc;
-  --c-rail: #ece7dc;
-  --c-paper-wide: #f6f2ea;
   --c-ink: #1f2826;
   --c-ink-muted: #48504c;
   --c-ink-faint: #5e625a;

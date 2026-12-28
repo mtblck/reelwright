@@ -1,6 +1,6 @@
 # Reelwright's site
 
-The 77 pages at [mattblack.space/skills/reelwright/](https://mattblack.space/skills/reelwright/). The version it shows comes from `../.claude-plugin/plugin.json`. The catalog's entries are in `src/catalog.js` and `src/catalog-notes.js`, one page each, so add an entry there when the skill gets a new look, transition, scene, sound or format. `scripts/pages.js` writes the HTML of every page but the overview, before each build.
+The 77 pages at [mattblack.space/skills/reelwright/](https://mattblack.space/skills/reelwright/). The catalog's entries are in `src/catalog.js` and `src/catalog-notes.js`, one page each, so add an entry there when the skill gets a new look, transition, scene, sound or format. `scripts/pages.js` writes the HTML of every page but the overview, before each build.
 
 What it shares with the other skill sites (build, theme, menus, browser checks) is [site-kit](https://github.com/mtblck/site-kit), pinned to a commit in `package.json`.
 
