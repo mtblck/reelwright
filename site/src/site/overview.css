@@ -1,0 +1,144 @@
+/* ---- Overview ---- */
+.rw-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--c-ink-muted);
+}
+.rw-facts li::before {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--c-accent);
+  border-radius: 2px;
+  vertical-align: 0.05em;
+}
+.rw-ov-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.rw-ov-head > div {
+  flex: 1 1 32rem;
+  min-width: 0;
+}
+.rw-ov-head .bk-lead {
+  margin-bottom: 0;
+}
+.rw-ov-more::after,
+.rw-ov-after .bk-more::after,
+.rw-guide-doc .rw-in-cat p a::after,
+.rw-from-guide .bk-more::after {
+  content: ' →' / '';
+  white-space: pre;
+}
+.rw-ov-after {
+  margin: 1.5rem 0 0;
+}
+
+.rw-ov-cards,
+.rw-cards {
+  display: grid;
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rw-ov-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+/* On a phone each row scrolls sideways, running to the screen's edges, with
+   the next card peeking in from the right to say there is more. */
+@media (width < 40rem) {
+  .rw-ov-cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem;
+  }
+  .rw-ov-cards::-webkit-scrollbar {
+    display: none;
+  }
+  .rw-ov-cards > li {
+    scroll-snap-align: start;
+  }
+}
+.rw-ov-card {
+  display: grid;
+  gap: 0.625rem;
+  color: var(--c-ink);
+  text-decoration: none;
+}
+.rw-ov-card-name,
+.rw-card-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.rw-ov-card:hover .rw-ov-card-name,
+.rw-card a:hover .rw-card-name {
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-underline-offset: 0.2em;
+}
+.rw-ov-card {
+  gap: 0.375rem;
+}
+.rw-ov-card .rwd-mini {
+  margin-bottom: 0.375rem;
+}
+.rw-ov-card-text,
+.rw-card-summary {
+  font-size: 0.9375rem;
+  color: var(--c-ink-muted);
+  line-height: 1.5;
+}
+
+.rw-band {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+@media (width >= 60rem) {
+  .rw-band {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+  }
+}
+.rw-band-steps {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rw-band-steps > li {
+  min-width: 0;
+}
+.rw-band-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--c-ink-muted);
+}
+.rw-band-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}

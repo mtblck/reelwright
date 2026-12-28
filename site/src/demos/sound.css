@@ -1,0 +1,31 @@
+/* ---- Sound: a bed written to the video's length ---- */
+.rwd-eq {
+  position: absolute;
+  inset: 1em;
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+}
+.rwd-eq i {
+  flex: 1;
+  height: 92%;
+  border-radius: 999px;
+  background: var(--rwd-accent);
+  animation: rwd-eq 1.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+}
+.rwd-eq i:nth-child(even) {
+  background: rgb(246 242 234 / 0.5);
+  animation-duration: 1.2s;
+}
+@keyframes rwd-eq {
+  0% {
+    transform: scaleY(0.11);
+  }
+  50% {
+    transform: scaleY(0.6);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}

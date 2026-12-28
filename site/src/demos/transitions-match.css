@@ -1,0 +1,152 @@
+/* Transition tiles, continued: the two that carry a shape or a beat across the cut. */
+
+/* Match: one shape carries from the old scene to the new. */
+.rwd-stage[data-t='match'] .rwd-a {
+  animation-name: rwd-out-match;
+}
+.rwd-stage[data-t='match'] .rwd-b {
+  animation-name: rwd-in-match;
+}
+.rwd-match-shape {
+  position: absolute;
+  z-index: 4;
+  inset: 32% 40%;
+  border: 2px solid var(--rwd-accent);
+  border-radius: 4px;
+  opacity: 0;
+  animation: rwd-match-shape var(--rwd-dur) var(--d, 0s) infinite both;
+}
+/* The one move that animates its box: scaling it would thin the 2px line. The
+   stage contains the layout, and it runs only on screen. */
+@keyframes rwd-match-shape {
+  0%,
+  28% {
+    inset: 32% 40%;
+    opacity: 0;
+  }
+  31% {
+    inset: 32% 40%;
+    opacity: 1;
+    animation-timing-function: var(--rwd-ease);
+  }
+  46% {
+    inset: 15% 8% 28% 8%;
+    opacity: 1;
+  }
+  54%,
+  100% {
+    inset: 15% 8% 28% 8%;
+    opacity: 0;
+  }
+}
+@keyframes rwd-in-match {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  48%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rwd-out-match {
+  0%,
+  30% {
+    filter: brightness(1);
+    opacity: 1;
+  }
+  44% {
+    filter: brightness(0.35);
+    opacity: 1;
+  }
+  52%,
+  93% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    filter: brightness(1);
+    opacity: 1;
+  }
+}
+
+/* Beat sync: three hard cuts, each on a beat. */
+.rwd-stage[data-t='beat'] .rwd-b,
+.rwd-stage[data-t='beat'] .rwd-c {
+  animation-duration: var(--rwd-dur);
+  animation-delay: var(--d, 0s);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-timing-function: steps(1, end);
+}
+.rwd-stage[data-t='beat'] .rwd-b {
+  animation-name: rwd-beat-b;
+}
+.rwd-stage[data-t='beat'] .rwd-c {
+  animation-name: rwd-beat-c;
+}
+@keyframes rwd-beat-b {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  25%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rwd-beat-c {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  74% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+.rwd-beats {
+  position: absolute;
+  z-index: 5;
+  left: 0.6em;
+  bottom: 0.6em;
+  display: flex;
+  gap: 0.35em;
+}
+.rwd-beats i {
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: rgb(246 242 234 / 0.3);
+  animation: rwd-beat-dot var(--rwd-dur) infinite both;
+}
+.rwd-beats i:nth-child(1) {
+  animation-delay: calc(var(--d, 0s));
+}
+.rwd-beats i:nth-child(2) {
+  animation-delay: calc(var(--d, 0s) + var(--rwd-dur) * 0.25);
+}
+.rwd-beats i:nth-child(3) {
+  animation-delay: calc(var(--d, 0s) + var(--rwd-dur) * 0.5);
+}
+.rwd-beats i:nth-child(4) {
+  animation-delay: calc(var(--d, 0s) + var(--rwd-dur) * 0.75);
+}
+@keyframes rwd-beat-dot {
+  0% {
+    background: var(--rwd-accent);
+    transform: scale(1.5);
+  }
+  12%,
+  100% {
+    background: rgb(246 242 234 / 0.3);
+    transform: scale(1);
+  }
+}

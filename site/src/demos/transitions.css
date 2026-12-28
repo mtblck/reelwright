@@ -1,0 +1,319 @@
+/* ---- Transition tiles ---- */
+
+/* Each tile's two sides. The `out` side also parks its scene back at the start
+   while it is invisible, so the loop never shows the reset. */
+.rwd-a,
+.rwd-b {
+  animation-duration: var(--rwd-dur);
+  animation-delay: var(--d, 0s);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+/* Slide: the clean look's default. */
+.rwd-stage[data-t='slide'] .rwd-a {
+  animation-name: rwd-out-slide;
+}
+.rwd-stage[data-t='slide'] .rwd-b {
+  animation-name: rwd-in-slide;
+}
+@keyframes rwd-in-slide {
+  0%,
+  30% {
+    transform: translateX(100%);
+    animation-timing-function: var(--rwd-ease);
+  }
+  44%,
+  94% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+@keyframes rwd-out-slide {
+  0%,
+  30% {
+    transform: translateX(0);
+    opacity: 1;
+    animation-timing-function: var(--rwd-ease);
+  }
+  44% {
+    transform: translateX(-16%);
+    opacity: 1;
+  }
+  50%,
+  93% {
+    transform: translateX(-16%);
+    opacity: 0;
+  }
+  94%,
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Push: the new scene shoves the old one off. */
+.rwd-stage[data-t='push'] .rwd-a {
+  animation-name: rwd-out-push;
+}
+.rwd-stage[data-t='push'] .rwd-b {
+  animation-name: rwd-in-push;
+}
+@keyframes rwd-in-push {
+  0%,
+  30% {
+    transform: translateY(100%);
+    animation-timing-function: var(--rwd-ease);
+  }
+  44%,
+  94% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+@keyframes rwd-out-push {
+  0%,
+  30% {
+    transform: translateY(0);
+    opacity: 1;
+    animation-timing-function: var(--rwd-ease);
+  }
+  44% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  50%,
+  93% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  94%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Splice: a wipe behind a bar of the accent. */
+.rwd-stage[data-t='splice'] .rwd-b {
+  animation-name: rwd-in-splice;
+}
+.rwd-splice-bar {
+  position: absolute;
+  z-index: 4;
+  inset: 0 auto 0 0;
+  width: 14%;
+  background: var(--rwd-accent);
+  box-shadow: 0 0 1.5em rgb(217 102 31 / 0.6);
+  opacity: 0;
+  animation: rwd-splice-bar var(--rwd-dur) var(--d, 0s) infinite both;
+}
+@keyframes rwd-in-splice {
+  0%,
+  30% {
+    clip-path: inset(0 100% 0 0);
+  }
+  46%,
+  94% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+@keyframes rwd-splice-bar {
+  0%,
+  29% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  30% {
+    transform: translateX(-100%);
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  46% {
+    transform: translateX(715%);
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Mask: the new scene opens through the mark. Three solid frames on one center
+   stand in for the mark's outline, so the hole reads at tile size. */
+.rwd-stage[data-t='mask'] .rwd-a {
+  animation-name: rwd-out-mask;
+}
+.rwd-stage[data-t='mask'] .rwd-b {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000'%3E%3Crect x='33' y='3' width='34' height='94' rx='4'/%3E%3Crect x='3' y='33' width='94' height='34' rx='4'/%3E%3Crect x='21' y='21' width='58' height='58' rx='4'/%3E%3C/g%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 0% 0%;
+  animation-name: rwd-in-mask;
+}
+@keyframes rwd-in-mask {
+  0%,
+  30% {
+    mask-size: 0% 0%;
+    animation-timing-function: var(--rwd-ease);
+  }
+  46%,
+  94% {
+    mask-size: 320% 320%;
+    opacity: 1;
+  }
+  100% {
+    mask-size: 320% 320%;
+    opacity: 0;
+  }
+}
+@keyframes rwd-out-mask {
+  0%,
+  30% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  46%,
+  94% {
+    transform: scale(0.94);
+    filter: brightness(0.45);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* Whip: a fast pan with a directional smear. */
+.rwd-stage[data-t='whip'] .rwd-a {
+  animation-name: rwd-out-whip;
+}
+.rwd-stage[data-t='whip'] .rwd-b {
+  animation-name: rwd-in-whip;
+}
+@keyframes rwd-in-whip {
+  0%,
+  32% {
+    transform: translateX(110%) scaleX(1.4);
+    filter: blur(6px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  44%,
+  94% {
+    transform: translateX(0) scaleX(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rwd-out-whip {
+  0%,
+  32% {
+    transform: translateX(0) scaleX(1);
+    filter: blur(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.9, 0, 0.9, 1);
+  }
+  42% {
+    transform: translateX(-110%) scaleX(1.4);
+    filter: blur(6px);
+    opacity: 1;
+  }
+  44%,
+  93% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    transform: translateX(0) scaleX(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+/* Glitch: four frames of split channels and jolted bands, then a hard cut. */
+.rwd-stage[data-t='glitch'] .rwd-b {
+  animation-name: rwd-in-glitch;
+  animation-timing-function: steps(1, end);
+}
+.rwd-glitch-fx {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(255 36 86 / 0.55) 0 7%,
+    transparent 7% 13%,
+    rgb(40 255 226 / 0.45) 13% 19%,
+    transparent 19% 27%
+  );
+  animation: rwd-glitch-fx var(--rwd-dur) var(--d, 0s) steps(1, end) infinite both;
+}
+@keyframes rwd-in-glitch {
+  0%,
+  31% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  32% {
+    opacity: 1;
+    transform: translateX(4%);
+  }
+  34% {
+    transform: translateX(-3%);
+  }
+  36% {
+    transform: translateX(2%);
+  }
+  38%,
+  94% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rwd-glitch-fx {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  31% {
+    opacity: 0.9;
+    transform: translate(-6%, 2%);
+  }
+  33% {
+    opacity: 0.9;
+    transform: translate(5%, -3%);
+  }
+  35% {
+    opacity: 0.9;
+    transform: translate(-3%, 1%);
+  }
+  37% {
+    opacity: 0.8;
+    transform: translate(2%, 0);
+  }
+  39%,
+  100% {
+    opacity: 0;
+  }
+}

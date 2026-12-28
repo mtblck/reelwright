@@ -158,6 +158,7 @@ skills/reelwright/
   examples/inlay/  a finished story to copy
 brand/             Reelwright's own brand kit (logos, colours, type, guidelines)
 .github/readme/    the images on this page
+site/              the website, mattblack.space/skills/reelwright
 ```
 
 ## Changelog
@@ -173,5 +174,5 @@ them need no credit. Remotion is free for individuals and companies of up to 3 p
 companies need a [Remotion licence](https://www.remotion.dev/license). See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-The Reelwright name and logos, and everything in `brand/`, are not covered by the MIT licence; see
+The Reelwright name and logos, everything in `brand/` and the copies of the mark in `site/`, are not covered by the MIT licence; see
 [`brand/LICENSE`](brand/LICENSE) and [`brand/TRADEMARKS.md`](brand/TRADEMARKS.md).

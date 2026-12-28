@@ -1,0 +1,395 @@
+/* Reelwright's base layer: page type, the header, the hero actions, the
+   install tabs, sections and the footer. The bk- names are left from the old
+   one-page Logowright site Reelwright was built on; only the rules Reelwright
+   uses are kept. Type and palette come from page.css. */
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+button {
+  font: inherit;
+}
+
+.bk-skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  padding: 0.75rem 1rem;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+}
+.bk-skip:focus {
+  top: 1rem;
+}
+
+.bk-top-in,
+main,
+.bk-foot-in {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (width >= 40rem) {
+  .bk-top-in,
+  main,
+  .bk-foot-in {
+    padding-inline: 2rem;
+  }
+}
+
+/* ---- Header ---- */
+html {
+  scroll-padding-top: 4.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.bk-top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--c-paper) 90%, transparent);
+  backdrop-filter: blur(8px);
+  transition: border-color 300ms ease;
+  font-family: var(--font-sans);
+}
+.bk-top[data-lifted] {
+  border-bottom-color: var(--c-rule);
+}
+.bk-top-in {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.375rem;
+}
+.bk-name {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--c-ink);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+/* On a phone the name folds to its mark, so the four links fit on one row. */
+@media (width < 40rem) {
+  .bk-name-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.bk-top nav {
+  flex: 1;
+  min-width: 0;
+  /* If the links ever outgrow a very narrow screen, they scroll rather than wrap. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bk-top ul {
+  display: flex;
+  width: max-content;
+  gap: 0 0.75rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+@media (width >= 40rem) {
+  .bk-top ul {
+    gap: 0 1.5rem;
+    font-size: 0.9375rem;
+  }
+}
+.bk-top nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--c-ink-muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.bk-top nav a:hover,
+.bk-top nav a[aria-current] {
+  color: var(--c-ink);
+}
+.bk-top nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.5rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--c-accent);
+}
+
+/* ---- Type ---- */
+.bk-kicker {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  color: var(--c-accent-ink);
+  font-weight: 600;
+}
+.bk-h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.bk-h2 code {
+  font-size: 0.8em;
+}
+.bk-lead {
+  margin: 0 0 1.75rem;
+  max-width: 42rem;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--c-ink-muted);
+  text-wrap: pretty;
+}
+.bk-small {
+  font-size: 0.9375rem;
+  margin-top: 2rem;
+  max-width: 48rem;
+}
+.bk-lead code {
+  font-size: 0.88em;
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  background: var(--c-paper-sunk);
+}
+main a,
+.bk-foot a {
+  color: var(--c-ink);
+  text-underline-offset: 0.2em;
+}
+
+/* ---- Hero ---- */
+.bk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  font-family: var(--font-sans);
+}
+main .bk-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+main .bk-button:hover {
+  opacity: 0.88;
+}
+.bk-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* ---- Install ---- */
+.bk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--c-rule);
+  font-family: var(--font-sans);
+}
+.bk-tabs button {
+  min-height: 2.75rem;
+  margin-bottom: -1px;
+  padding: 0 0.875rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--c-ink-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bk-tabs button[aria-selected='true'] {
+  color: var(--c-ink);
+  border-bottom-color: var(--c-accent);
+}
+.bk-tabs button:hover {
+  color: var(--c-ink);
+}
+.bk-panel {
+  position: relative;
+}
+.bk-panel pre {
+  margin: 0;
+  padding: 1.125rem 1.25rem 3.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--c-rule);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: var(--c-paper-sunk);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.bk-panel .rw-copy {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 0.875rem;
+}
+.rw-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+}
+.rw-copy button {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 999px;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.rw-copy button:hover {
+  border-color: var(--c-ink-faint);
+}
+.rw-copy-status {
+  font-size: 0.875rem;
+  color: var(--c-ink-muted);
+}
+.bk-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--c-ink-muted);
+  text-wrap: pretty;
+}
+
+/* ---- Sections ---- */
+.bk-section {
+  padding-block: 3.5rem;
+  border-top: 1px solid var(--c-rule-soft);
+}
+
+/* ---- Footer ---- */
+.bk-foot {
+  margin-top: 2rem;
+  border-top: 1px solid var(--c-rule);
+  background: var(--c-paper-sunk);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--c-ink-muted);
+}
+.bk-foot-in {
+  padding-block: 3rem 2.5rem;
+}
+.bk-foot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.25rem 1.5rem;
+}
+.bk-foot-about {
+  grid-column: 1 / -1;
+  max-width: 26rem;
+}
+@media (width >= 48rem) {
+  .bk-foot-grid {
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .bk-foot-about {
+    grid-column: auto;
+  }
+}
+.bk-foot-about p {
+  margin: 0 0 0.75rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.bk-foot .bk-foot-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--c-ink);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+.bk-hand {
+  font-family: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  color: var(--c-accent-ink);
+}
+.bk-foot-col h2 {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--c-ink);
+}
+.bk-foot-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bk-foot-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--c-ink-muted);
+  text-decoration: none;
+}
+.bk-foot-col a:hover {
+  color: var(--c-ink);
+  text-decoration: underline;
+}
+.bk-foot-base {
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--c-rule);
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}
+
+/* The tip button from tipjar, in the page's type. Its menu's list sits beside the button, not in it, so the font goes on the wrapper too. */
+.bk-tipjar,
+.tipjar-menu:has(> .bk-tipjar) {
+  --tipjar-font: var(--font-sans);
+}
+

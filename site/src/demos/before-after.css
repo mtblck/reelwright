@@ -1,0 +1,76 @@
+/* ---- Before and after ---- */
+.rwd-ba {
+  position: absolute;
+  inset: 0;
+}
+.rwd-ba > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.1em;
+}
+.rwd-ba-before {
+  background: repeating-linear-gradient(135deg, #16302e 0 0.8em, #0f2524 0.8em 1.6em);
+  color: rgb(246 242 234 / 0.75);
+}
+.rwd-ba-after {
+  background: linear-gradient(135deg, var(--rwd-brand), #17706c);
+  color: var(--rwd-paper);
+  clip-path: inset(0 0 0 100%);
+  animation: rwd-wipe 5s ease-in-out infinite both;
+}
+.rwd-ba-line {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  /* As wide as the frame, with the line down its left side, so 100% carries the line across. */
+  left: 0;
+  width: 100%;
+  border-left: 2px solid var(--rwd-accent);
+  animation: rwd-wipe-line 5s ease-in-out infinite both;
+}
+.rwd-ba-line::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  width: 1.1em;
+  height: 1.1em;
+  margin: -0.55em;
+  border-radius: 50%;
+  background: var(--rwd-accent);
+}
+@keyframes rwd-wipe {
+  0%,
+  16% {
+    clip-path: inset(0 0 0 100%);
+  }
+  60%,
+  88% {
+    clip-path: inset(0 0 0 0%);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes rwd-wipe-line {
+  0%,
+  16% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  60%,
+  88% {
+    transform: translateX(100%);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}

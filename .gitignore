@@ -2,3 +2,8 @@ node_modules/
 out/
 *.log
 __pycache__/
+site/dist/
+site/src/stars.json
+site/catalog/
+site/guide/
+site/src/pages.json
