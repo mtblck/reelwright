@@ -1,0 +1,47 @@
+/* ---- Header ---- */
+.rw-top-cta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--rw-button);
+  color: var(--rw-on-button);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+.rw-top-cta:hover {
+  opacity: 0.88;
+}
+/* On a phone the three sections need the room; Install is the guide's first page anyway. */
+@media (width < 40rem) {
+  .rw-top-cta {
+    display: none;
+  }
+}
+.rw-top-cta:focus-visible,
+.rw-card a:focus-visible,
+.rw-ov-card:focus-visible {
+  outline: 2px solid var(--rw-ring);
+  outline-offset: 3px;
+}
+
+.rw-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Code on its own, not under tabs, gets its top edge back. */
+.rw-band .bk-panel pre,
+.rw-use .bk-panel pre,
+.rw-prose > .bk-panel pre {
+  border-top: 1px solid var(--c-rule);
+  border-radius: 10px;
+}

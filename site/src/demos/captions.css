@@ -1,0 +1,95 @@
+/* ---- Feature cards ---- */
+
+/* Captions, in a vertical frame with the apps' furniture shaded. */
+.rwd-vert {
+  width: 100%;
+  max-width: 13.5rem;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+}
+.rwd-vert .rwd-window {
+  margin-block: 16% 22%;
+}
+.rwd-vert .rwd-cap {
+  display: none;
+}
+.rwd-safe {
+  position: absolute;
+  z-index: 3;
+  border: 1px dashed rgb(217 102 31 / 0.55);
+  background: rgb(217 102 31 / 0.1);
+  border-radius: 0.3em;
+  font-family: var(--rw-mono);
+  font-size: 0.5em;
+  color: rgb(246 242 234 / 0.6);
+  padding: 0.15em 0.3em;
+}
+.rwd-safe-top {
+  inset: 0.4em 0.4em auto;
+  height: 1.4em;
+}
+.rwd-safe-bottom {
+  inset: auto 0.4em 0.4em;
+  height: 1.6em;
+}
+.rwd-safe-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  align-items: center;
+  justify-content: flex-end;
+  inset: auto 0.4em 2.4em auto;
+  width: 1.4em;
+  padding: 0.4em 0;
+}
+.rwd-safe-rail i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: rgb(246 242 234 / 0.35);
+}
+.rwd-captions {
+  position: absolute;
+  z-index: 4;
+  inset: auto 1.9em 4.6em 0.5em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.3em;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.95em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.rwd-captions span {
+  display: inline-block;
+  padding: 0.05em 0.25em;
+  border-radius: 0.2em;
+  background: rgb(11 26 25 / 0.72);
+  color: var(--rwd-paper);
+  opacity: 0;
+  animation: rwd-word 4.6s infinite both;
+  animation-delay: calc(var(--i) * 0.34s);
+}
+@keyframes rwd-word {
+  0%,
+  3% {
+    opacity: 0;
+    transform: translateY(0.2em);
+  }
+  8% {
+    opacity: 1;
+    transform: none;
+    color: var(--rwd-accent);
+  }
+  16%,
+  84% {
+    opacity: 1;
+    color: var(--rwd-paper);
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}

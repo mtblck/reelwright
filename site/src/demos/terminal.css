@@ -1,0 +1,116 @@
+/* ---- Terminal scene ---- */
+.rwd-term {
+  position: absolute;
+  inset: 0.8em;
+  overflow: hidden;
+  border-radius: 0.3em;
+  background: #06100f;
+  box-shadow: inset 0 0 0 1px rgb(246 242 234 / 0.18);
+}
+.rwd-term-head {
+  padding: 0.25em 0.5em;
+  background: rgb(246 242 234 / 0.08);
+  font-family: var(--rw-mono);
+  font-size: 0.5em;
+  color: rgb(246 242 234 / 0.5);
+}
+.rwd-term pre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  margin: 0;
+  padding: 0.5em 0.6em;
+  font-family: var(--rw-mono);
+  font-size: 0.62em;
+  color: rgb(246 242 234 / 0.85);
+}
+.rwd-type {
+  position: relative;
+  width: calc(24ch + 0.4em);
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* The typing: a cover in the terminal's own color slides off the line, its cursor leading. */
+.rwd-type::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-left: 0.4em solid var(--rwd-paper);
+  background: #06100f;
+  animation:
+    rwd-typing 7s steps(24) infinite both,
+    rwd-cursor 1s steps(1) infinite;
+}
+.rwd-type b {
+  color: var(--rwd-accent);
+  font-weight: 400;
+}
+/* On at 1.7 s, where a paused demo holds (motion.js). */
+@keyframes rwd-cursor {
+  0% {
+    border-color: transparent;
+  }
+  50%,
+  100% {
+    border-color: var(--rwd-paper);
+  }
+}
+@keyframes rwd-typing {
+  0% {
+    transform: translateX(0);
+  }
+  22%,
+  92% {
+    transform: translateX(calc(100% - 0.4em));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.rwd-out {
+  opacity: 0;
+  white-space: nowrap;
+  animation: rwd-print 7s infinite both;
+}
+.rwd-o1 {
+  animation-delay: 1.9s;
+}
+.rwd-o2 {
+  animation-delay: 2.3s;
+}
+.rwd-o3 {
+  animation-delay: 2.7s;
+}
+.rwd-lit {
+  color: var(--rwd-accent);
+}
+@keyframes rwd-print {
+  0% {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+  4%,
+  68% {
+    opacity: 1;
+    transform: none;
+  }
+  74%,
+  100% {
+    opacity: 0.25;
+    transform: none;
+  }
+}
+.rwd-term pre .rwd-lit {
+  animation-name: rwd-print-lit;
+}
+@keyframes rwd-print-lit {
+  0% {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+  4%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,31 @@
+/* The transition tiles and feature cards on the Reelwright page, one file
+   per section, imported below in cascade order.
+
+   Every demo here is CSS standing in for a render: the shapes are abstractions
+   of the skill's scene types, and the moves are approximations of what Remotion
+   does at 1080p with a voice over it. The point is to show what the moves look
+   like without shipping two dozen videos to a landing page.
+
+   Three conventions hold these files together:
+
+   1. The scenes wear Reelwright's own colors in both themes (--rwd-*), because
+      they stand for frames of a video, not parts of the page.
+   2. A tile is a container; everything inside is sized in `em` off a `cqi`
+      font size, so one tile's scene reads the same at any width.
+   3. Every looping animation runs for --rwd-dur with the same shape: scene A
+      holds to 30%, the transition runs to 44%, scene B holds to 94%, and the
+      last 6% dissolves back to A. That makes one pause rule enough: at
+      `[data-motion='off']` every animation parks at 1.7s, mid-move. */
+
+@import './scenes.css';
+@import './transitions.css';
+@import './transitions-match.css';
+@import './captions.css';
+@import './looks.css';
+@import './camera.css';
+@import './terminal.css';
+@import './before-after.css';
+@import './trailer.css';
+@import './sound.css';
+@import './lengths.css';
+@import './plain-ways.css';

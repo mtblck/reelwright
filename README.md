@@ -173,5 +173,5 @@ them need no credit. Remotion is free for individuals and companies of up to 3 p
 companies need a [Remotion licence](https://www.remotion.dev/license). See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-The Reelwright name and logos, and everything in `brand/`, are not covered by the MIT licence; see
+The Reelwright name and logos, everything in `brand/` and the copies of the mark in `site/`, are not covered by the MIT licence; see
 [`brand/LICENSE`](brand/LICENSE) and [`brand/TRADEMARKS.md`](brand/TRADEMARKS.md).

@@ -1,0 +1,291 @@
+/* The little scenes the tiles are cut from, and the pause control. */
+
+.rwd-sec {
+  --rwd-dark: #0b1a19;
+  --rwd-paper: #f6f2ea;
+  --rwd-brand: #0f4c4a;
+  --rwd-accent: #d9661f;
+  --rwd-ink: #1f2826;
+  --rwd-dur: 4.6s;
+  --rwd-ease: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* ---- Pause control ---- */
+.rwd-motion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0 0.875rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 999px;
+  background: none;
+  color: var(--c-ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rwd-motion:hover {
+  color: var(--c-ink);
+  border-color: var(--c-ink-faint);
+}
+.rwd-motion:focus-visible {
+  outline: 2px solid var(--rwd-accent);
+  outline-offset: 2px;
+}
+.rwd-motion-glyph {
+  width: 0.625rem;
+  height: 0.75rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.rwd-motion-glyph[data-on] {
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 65% 100%, 100% 100%, 100% 0, 65% 0);
+}
+
+/* Paused by the reader, or resting off screen (motion.js). A reader's pause also
+   parks each animation 1.7 s into its own loop, which is mid-move in every tile.
+   !important, because each demo's own `animation` shorthand sets it running. */
+.rwd-sec[data-motion='off'] :is(.rwd-stage, .rwd-vert, .rwd-mini, .rwd-lengths, .rwd-look-stage),
+.rwd-sec [data-rest] {
+  *,
+  *::before,
+  *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+/* ---- The little scenes ---- */
+.rwd-stage,
+.rwd-vert,
+.rwd-mini,
+.rwd-look-stage {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 8px;
+  background: var(--rwd-dark);
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 1px rgb(246 242 234 / 0.12);
+}
+.rwd-stage,
+.rwd-mini,
+.rwd-look-stage {
+  aspect-ratio: 16 / 9;
+}
+/* A container can't query itself, so the em scale starts one level in: every
+   direct child of a stage is sized off the stage's width, and the scene parts
+   inside it are in em. */
+.rwd-stage > *,
+.rwd-vert > *,
+.rwd-mini > *,
+.rwd-look-stage > * {
+  font-size: 4.3cqi;
+}
+.rwd-vert > * {
+  font-size: 6.6cqi;
+}
+.rwd-layer {
+  position: absolute;
+  inset: 0;
+}
+.rwd-a {
+  z-index: 1;
+}
+.rwd-b {
+  z-index: 2;
+}
+.rwd-c {
+  z-index: 3;
+}
+.rwd-sc {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: 0.9em 1em;
+  overflow: hidden;
+}
+.rwd-sc-mid {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.rwd-sc > * {
+  margin: 0;
+}
+.rwd-sc[data-bg='dark'] {
+  background: var(--rwd-dark);
+  color: var(--rwd-paper);
+}
+.rwd-sc[data-bg='brand'] {
+  background: var(--rwd-brand);
+  color: var(--rwd-paper);
+}
+.rwd-sc[data-bg='accent'] {
+  background: var(--rwd-accent);
+  color: var(--rwd-dark);
+}
+.rwd-sc[data-bg='paper'] {
+  background: var(--rwd-paper);
+  color: var(--rwd-ink);
+}
+.rwd-kicker {
+  font-family: var(--rw-mono);
+  font-size: 0.62em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rwd-accent);
+}
+.rwd-big {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.35em;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.rwd-big b {
+  font-weight: 700;
+  color: var(--rwd-accent);
+}
+.rwd-word {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.5em;
+  letter-spacing: -0.03em;
+}
+.rwd-sub {
+  font-size: 0.68em;
+  opacity: 0.75;
+}
+.rwd-slam {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 2.2em;
+  letter-spacing: -0.04em;
+}
+.rwd-stat {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 2.6em;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--rwd-brand);
+}
+.rwd-sc[data-bg='paper'] .rwd-sub {
+  opacity: 0.6;
+}
+.rwd-mark .rw-mark-frames,
+.rwd-sc[data-bg='brand'] .rw-mark-frames {
+  fill: var(--rwd-paper);
+}
+.rwd-mark .rw-mark-square {
+  fill: var(--rwd-accent);
+}
+
+/* A window: the `screen` scene, abstracted. */
+.rwd-window {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0.3em;
+  background: #0f2524;
+  box-shadow: inset 0 0 0 1px rgb(246 242 234 / 0.18);
+}
+.rwd-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.3em 0.45em;
+  background: rgb(246 242 234 / 0.08);
+  font-family: var(--rw-mono);
+  font-size: 0.5em;
+  color: rgb(246 242 234 / 0.55);
+}
+.rwd-chrome i {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: rgb(246 242 234 / 0.3);
+}
+.rwd-chrome span {
+  margin-left: 0.5em;
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  background: rgb(246 242 234 / 0.1);
+}
+.rwd-ui,
+.rwd-shot-ui {
+  display: flex;
+  gap: 0.5em;
+  padding: 0.5em;
+}
+.rwd-side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.25em;
+  width: 2.2em;
+}
+.rwd-side i {
+  height: 0.3em;
+  border-radius: 999px;
+  background: rgb(246 242 234 / 0.22);
+}
+.rwd-body,
+.rwd-shot-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3em;
+  min-width: 0;
+}
+.rwd-body i,
+.rwd-shot-main > i {
+  height: 0.32em;
+  border-radius: 999px;
+  background: rgb(246 242 234 / 0.3);
+}
+.rwd-w70 {
+  width: 70%;
+}
+.rwd-w40 {
+  width: 40%;
+}
+.rwd-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25em;
+  height: 1.9em;
+  margin-top: 0.15em;
+}
+.rwd-chart i {
+  flex: 1;
+  border-radius: 0.1em 0.1em 0 0;
+  background: rgb(217 102 31 / 0.55);
+}
+.rwd-chart i:nth-child(1) {
+  height: 40%;
+}
+.rwd-chart i:nth-child(2) {
+  height: 66%;
+}
+.rwd-chart i:nth-child(3) {
+  height: 48%;
+}
+.rwd-chart i:nth-child(4) {
+  height: 90%;
+  background: var(--rwd-accent);
+}
+.rwd-chart i:nth-child(5) {
+  height: 72%;
+}
+.rwd-cap {
+  flex: none;
+  font-family: var(--rw-mono);
+  font-size: 0.56em;
+  color: rgb(246 242 234 / 0.65);
+}

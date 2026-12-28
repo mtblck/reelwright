@@ -1,0 +1,74 @@
+/* ---- The plain ways in: cut, fade and zoom (catalog pages) ---- */
+.rwd-stage[data-t='cut'] .rwd-b {
+  animation-name: rwd-in-cut;
+}
+@keyframes rwd-in-cut {
+  0%,
+  36.9% {
+    opacity: 0;
+  }
+  37%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.rwd-stage[data-t='fade'] .rwd-b {
+  animation-name: rwd-in-fade;
+}
+@keyframes rwd-in-fade {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  44%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.rwd-stage[data-t='zoom'] .rwd-a {
+  animation-name: rwd-out-zoom;
+}
+.rwd-stage[data-t='zoom'] .rwd-b {
+  animation-name: rwd-in-zoom;
+}
+@keyframes rwd-out-zoom {
+  0%,
+  30% {
+    transform: scale(1);
+    opacity: 1;
+    animation-timing-function: var(--rwd-ease);
+  }
+  44%,
+  93% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  94%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes rwd-in-zoom {
+  0%,
+  30% {
+    transform: scale(0.6);
+    opacity: 0;
+    animation-timing-function: var(--rwd-ease);
+  }
+  44%,
+  94% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
